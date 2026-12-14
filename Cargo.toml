@@ -1,0 +1,19 @@
+[package]
+name = "nook"
+version = "0.1.0"
+edition = "2024"
+description = "A slim Markdown reader for the terminal, with a fuzzy file finder."
+license = "MIT"
+repository = "https://github.com/a-guhan/nook"
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+unicode-width = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
